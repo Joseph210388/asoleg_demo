@@ -1,0 +1,21 @@
+/** Colegios de la Abogacía (lista pública y real) para el desplegable de «Eres abogado». */
+export const DEMO_BAR_ASSOCIATIONS: string[] = [
+  "Ilustre Colegio de la Abogacía de Madrid",
+  "Ilustre Colegio de la Abogacía de Barcelona",
+  "Ilustre Colegio de Abogados de Valencia",
+  "Ilustre Colegio de Abogados de Sevilla",
+  "Ilustre Colegio de Abogados de Málaga",
+  "Ilustre Colegio de la Abogacía de Bizkaia",
+  "Ilustre Colegio de Abogados de Zaragoza",
+  "Ilustre Colegio de Abogados de Alicante",
+  "Ilustre Colegio de Abogados de Granada",
+  "Ilustre Colegio de Abogados de Murcia",
+  "Ilustre Colegio de Abogados de Valladolid",
+  "Ilustre Colegio de Abogados de A Coruña",
+  "Ilustre Colegio de Abogados de Oviedo",
+  "Ilustre Colegio de Abogados de Las Palmas",
+  "Ilustre Colegio de Abogados de Santa Cruz de Tenerife",
+  "Ilustre Colegio de Abogados de Palma de Mallorca",
+  "Ilustre Colegio de la Abogacía de Gipuzkoa",
+  "Ilustre Colegio de Abogados de Navarra",
+];

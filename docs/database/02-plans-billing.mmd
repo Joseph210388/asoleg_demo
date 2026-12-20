@@ -1,0 +1,55 @@
+erDiagram
+    plans ||--o{ organizations : "plan actual"
+    plans ||--o{ subscriptions : "plan contratado"
+    organizations ||--o{ subscriptions : "historial"
+    subscriptions ||--o{ plan_charges : "cobros"
+    organizations ||--o{ plan_charges : "facturado a"
+    plans ||--o{ plan_charges : "plan cobrado"
+    lawyers ||--o{ organizations : "propietario"
+    organizations ||--o{ law_firms : "agrupa despachos"
+
+    plans {
+        int id PK
+        varchar name "gratuito, basico, premium..."
+        decimal monthly_price
+        int max_lawyers
+        int max_offices
+        int max_photos
+        boolean online_chat
+        boolean leads_access
+        int ranking_visibility
+    }
+    organizations {
+        int id PK
+        varchar name
+        int owner_lawyer_id FK
+        int plan_id FK
+    }
+    subscriptions {
+        int id PK
+        int organization_id FK
+        int plan_id FK
+        varchar status "activa, cancelada..."
+        numeric price "fijado al contratar"
+        varchar billing_cycle "mensual o anual"
+        timestamp expires_at
+        timestamp downgrade_at "baja programada"
+    }
+    plan_charges {
+        int id PK
+        int organization_id FK
+        int subscription_id FK
+        int plan_id FK
+        numeric amount
+        timestamp period_start
+        timestamp period_end
+    }
+    lawyers {
+        int id PK
+        varchar full_name
+    }
+    law_firms {
+        int id PK
+        int organization_id FK
+        varchar name
+    }

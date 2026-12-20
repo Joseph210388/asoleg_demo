@@ -1,0 +1,12 @@
+# Dependencias y compilado
+node_modules/
+dist/
+coverage/
+
+# Variables de entorno (credenciales)
+.env
+.env.local
+.env.*.local
+
+# Credenciales de prueba locales (no subir)
+.env.test-local

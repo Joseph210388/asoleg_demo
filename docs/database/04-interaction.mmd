@@ -1,0 +1,118 @@
+erDiagram
+    users ||--o{ reviews : "escribe"
+    law_firms ||--o{ reviews : "recibe"
+    users ||--o{ favorites : "guarda"
+    users ||--o{ saved_searches : "guarda"
+    categories ||--o{ saved_searches : "filtra por"
+    law_firms ||--o{ chat_conversations : "atiende"
+    users ||--o{ chat_conversations : "cliente"
+    lawyers ||--o{ chat_conversations : "abogado asignado"
+    categories ||--o{ chat_conversations : "area"
+    chat_conversations ||--o{ chat_messages : "mensajes"
+    law_firms ||--o{ team_conversations : "equipo"
+    team_conversations ||--o{ team_messages : "mensajes"
+    lawyers ||--o{ team_messages : "emisor"
+    notifications ||--o{ notification_reads : "leida por"
+    users ||--o{ notification_reads : "lee"
+    users ||--o{ analytics_searches : "busca"
+    users ||--o{ analytics_views : "visita"
+    users ||--o{ analytics_registrations : "se registra"
+    law_firms ||--o{ analytics_contacts : "contactado"
+
+    reviews {
+        int id PK
+        int user_id FK
+        int law_firm_id FK
+        int rating "1 a 5"
+        text comment
+        varchar status "pending, approved, rejected"
+    }
+    favorites {
+        int id PK
+        int user_id FK
+        varchar entity_type "abogado o bufete"
+        int entity_id
+    }
+    saved_searches {
+        int id PK
+        int user_id FK
+        varchar location
+        int category_id FK
+    }
+    chat_conversations {
+        int id PK
+        int law_firm_id FK
+        int client_user_id FK
+        int category_id FK
+        int lawyer_id FK "nulo hasta que alguien la coge"
+        timestamptz last_message_at
+        timestamptz closed_at
+    }
+    chat_messages {
+        int id PK
+        int conversation_id FK
+        varchar sender "client, lawyer, system"
+        bytea body "cifrado AES-256-GCM"
+    }
+    team_conversations {
+        int id PK
+        int law_firm_id FK
+        int low_lawyer_id FK
+        int high_lawyer_id FK "pareja ordenada por id"
+    }
+    team_messages {
+        int id PK
+        int conversation_id FK
+        int sender_id FK
+        bytea body "cifrado AES-256-GCM"
+    }
+    notifications {
+        int id PK
+        varchar type
+        varchar reference_type
+        int reference_id
+        varchar title
+        timestamp resolved_at
+    }
+    notification_reads {
+        int notification_id PK, FK
+        int user_id PK, FK
+        timestamp read_at
+    }
+    analytics_searches {
+        int id PK
+        int user_id FK
+        varchar term
+        int category_id FK
+        int total_results
+    }
+    analytics_views {
+        int id PK
+        int user_id FK
+        varchar entity_type "bufete o abogado"
+        int entity_id
+    }
+    analytics_registrations {
+        int id PK
+        int user_id FK
+        varchar role
+        varchar province
+    }
+    analytics_contacts {
+        int id PK
+        int user_id FK
+        int law_firm_id FK
+        varchar type "telefono, email, whatsapp"
+    }
+    users {
+        int id PK
+    }
+    law_firms {
+        int id PK
+    }
+    lawyers {
+        int id PK
+    }
+    categories {
+        int id PK
+    }

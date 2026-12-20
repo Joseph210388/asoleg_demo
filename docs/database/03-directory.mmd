@@ -1,0 +1,114 @@
+erDiagram
+    law_firms ||--o{ law_firm_photos : "galeria"
+    law_firms ||--o{ law_firm_members : "equipo"
+    lawyers ||--o{ law_firm_members : "pertenece a"
+    ranks ||--o{ law_firm_members : "cargo"
+    law_firms ||--o{ invitations : "envia"
+    lawyers ||--o{ invitations : "invita"
+    law_firms ||--o{ success_cases : "casos de exito"
+    lawyers ||--o{ lawyer_translations : "textos por idioma"
+    lawyers ||--o{ verifications : "verificacion"
+    law_firms ||--o{ verifications : "verificacion"
+    categories ||--o{ category_translations : "nombre por idioma"
+    categories ||--o{ lawyer_categories : "especialidad"
+    lawyers ||--o{ lawyer_categories : "ejerce"
+    categories ||--o{ law_firm_categories : "especialidad"
+    law_firms ||--o{ law_firm_categories : "ofrece"
+    categories ||--o{ professional_applications : "area solicitada"
+
+    law_firms {
+        int id PK
+        int organization_id FK
+        varchar name
+        varchar type "individual o colectivo"
+        varchar modality "presencial, online o ambas"
+        varchar city
+        varchar province
+        float latitude
+        float longitude
+        boolean verified
+        varchar public_code UK "codigo opaco de la URL publica"
+        timestamp locked_at "bloqueado por limite del plan"
+    }
+    law_firm_photos {
+        int id PK
+        int law_firm_id FK
+        varchar url
+        boolean is_cover
+    }
+    lawyers {
+        int id PK
+        int user_id FK
+        varchar full_name
+        varchar bar_number
+        varchar bar_association
+        varchar national_id "cifrado por la app"
+        boolean verified
+    }
+    lawyer_translations {
+        int id PK
+        int lawyer_id FK
+        int language_id FK
+        text description
+        text biography
+    }
+    law_firm_members {
+        int id PK
+        int law_firm_id FK
+        int lawyer_id FK
+        int rank_id FK
+        boolean is_founder
+    }
+    ranks {
+        int id PK
+        varchar name
+        int authority_level
+    }
+    invitations {
+        int id PK
+        int law_firm_id FK
+        int invited_by FK
+        varchar destination_email
+        varchar token UK
+        varchar type "invitacion o alta_directa"
+        varchar status "pendiente, aceptada, expirada, cancelada"
+        timestamp expires_at
+    }
+    verifications {
+        int id PK
+        int lawyer_id FK "o law_firm_id, nunca ambos"
+        int law_firm_id FK
+        varchar entity_type "abogado o bufete"
+        varchar result "ok, error, pendiente"
+    }
+    categories {
+        int id PK
+    }
+    category_translations {
+        int id PK
+        int category_id FK
+        int language_id FK
+        varchar name
+    }
+    lawyer_categories {
+        int lawyer_id PK, FK
+        int category_id PK, FK
+    }
+    law_firm_categories {
+        int law_firm_id PK, FK
+        int category_id PK, FK
+    }
+    success_cases {
+        int id PK
+        int law_firm_id FK
+        varchar title
+        date case_date
+    }
+    professional_applications {
+        int id PK
+        varchar email
+        varchar bar_number
+        int category_id FK
+        varchar status "pendiente, aprobada, denegada"
+        varchar activation_token UK
+    }

@@ -1,0 +1,18 @@
+# Dependencias y artefactos de build
+**/node_modules/
+**/.pnpm-store/
+**/dist/
+**/.next/
+**/coverage/
+**/out/
+*.tsbuildinfo
+
+# Variables de entorno: solo se publican las plantillas .env.example
+.env*
+!.env.example
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
